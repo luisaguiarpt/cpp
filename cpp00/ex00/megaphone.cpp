@@ -11,7 +11,7 @@ int main(int ac, char **av)
 		while (av[i])
 		{
 			while (av[i][j])
-				std::cout << (char)std::toupper((int)av[i][j++]);
+				std::cout << (char)std::toupper((unsigned char)av[i][j++]);
 			j = 0;
 			i++;
 		}
