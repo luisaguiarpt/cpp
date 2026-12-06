@@ -1,6 +1,6 @@
 VERSION = -std=c++98
-CC = c++
-CFLAGS = -Wall -Wextra -Werror
+CC98 = c++
+C98FLAGS = -Wall -Wextra -Werror -g
 
 SRCS = megaphone.cpp
 
@@ -11,16 +11,16 @@ NAME=megaphone
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $@
+	$(CC98) $(C98FLAGS) $(OBJS) -o $@
 
 %.o: %.cpp
-	$(CC) $(CFLAGS) $(VERSION) -c $< -o $@
+	$(CC98) $(C98FLAGS) $(VERSION) -c $< -o $@
 
 clean:
-	rm -rf $(OBJS)
+	rm -f $(OBJS)
 
 fclean: clean
-	rm -rf $(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 
