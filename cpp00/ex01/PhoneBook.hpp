@@ -14,7 +14,7 @@ class PhoneBook {
 		PhoneBook();
 		~PhoneBook();
 		int	add();
-		std::string getList();
+		void	printList();
 };
 
 #endif

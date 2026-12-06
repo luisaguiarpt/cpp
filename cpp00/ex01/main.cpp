@@ -13,7 +13,7 @@ int	main(void)
 		if (command == "ADD")
 			p.add();
 		else if (command == "SEARCH")
-			p.getList();
+			p.printList();
 		else if (command == "EXIT")
 			break;
 	}

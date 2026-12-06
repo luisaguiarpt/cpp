@@ -15,7 +15,7 @@ class Contact {
 		Contact() {}
 		~Contact();
 		int	setContact(std::string firstName, std::string lastName, std::string nickname, std::string phoneNumber, std::string darkestSecret);
-		Contact	getContact();
+		Contact	printRow();
 };
 
 #endif
