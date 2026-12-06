@@ -1,6 +1,7 @@
 #ifndef CONTACT_HPP
 # define CONTACT_HPP
 
+# include <iostream>
 # include <string>
 
 class Contact {
@@ -13,9 +14,9 @@ class Contact {
 
 	public:
 		Contact() {}
-		~Contact();
-		int	setContact(std::string firstName, std::string lastName, std::string nickname, std::string phoneNumber, std::string darkestSecret);
-		Contact	printRow();
+		~Contact() {}
+		bool	setContact(); 
+		void	printRow();
 };
 
 #endif

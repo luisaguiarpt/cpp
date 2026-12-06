@@ -1,10 +1,6 @@
 #include "Contact.hpp"
 
-Contact::Contact() {}
-
-Contact::~Contact() {}
-
-bool setContact(string firstName, string lastName, string nickname, string phoneNumber, string darkestSecret) {
+bool setContact() {
 	std::string	firstName, lastName, nickname, phoneNumber, darkestSecret;
 
 	std::cout << "Please input the first name: " << std::endl;
@@ -51,11 +47,9 @@ bool setContact(string firstName, string lastName, string nickname, string phone
 		else
 			break;
 	}
-
-	if (this->setContact(firstName, lastName, nickname, phoneNumber, darkestSecret) == false)
-		this->~Contact();
+	return true;
 }
 
-std::string Contact::printRow() {
-	std::cout << this->_firstName << std:endl;
+void Contact::printRow() {
+	std::cout << this->_firstName << std::endl;
 }

@@ -12,7 +12,7 @@ int PhoneBook::add() {
 	else
 		i = 0;
 
-	Contact this->_contacts[i];
+	this->_contacts[i].setContact();
 
 	return i;
 }
