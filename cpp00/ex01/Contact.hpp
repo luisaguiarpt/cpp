@@ -20,6 +20,7 @@ class Contact {
 		void	printField(std::string field, bool limit);
 		void	printRow(int i);
 		void	printContact();
+		bool	isEmpty();
 };
 
 #endif

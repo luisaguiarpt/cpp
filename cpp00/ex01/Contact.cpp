@@ -109,3 +109,9 @@ void Contact::printContact() {
 	std::cout << this->_phoneNumber << '\n';
 	std::cout << this->_darkestSecret << '\n' << std::endl;
 }
+
+bool Contact::isEmpty() {
+	if (this->_firstName.empty())
+		return (true);
+	return (false);
+}

@@ -27,12 +27,15 @@ void	PhoneBook::printList() {
 
 	std::string	tmp;
 	std::getline(std::cin, tmp);
-	if (tmp.size() != 1 && (unsigned char)tmp[0] > this->_lastAdded)
-		std::cout << "> Please provide a valid index number.\n" << std::endl;
+	if (tmp.size() == 1 && std::isdigit((int)tmp[0])) {
+		int idx = (int)tmp[0] - '0';
+		if (!this->_contacts[idx].isEmpty())
+			this->_contacts[idx].printContact();
+		else
+			std::cout << "> Please provide a valid index number.\n" << std::endl;
+	}
 	else {
-		std::cout << "\n\nDEBUG\n\nInput index: [" << tmp << "]" << std::endl;
-		unsigned char i = static_cast<unsigned char>(tmp.at(0));
-		this->_contacts[i].printContact();
+		std::cout << "> Please provide a valid index number.\n" << std::endl;
 	}
 	return ;
 }

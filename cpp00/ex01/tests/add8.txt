@@ -1,0 +1,49 @@
+ADD
+Lobista
+Burro
+nabo
+001
+sabe que nao vale nada
+ADD
+Lobista
+Burro
+nabo
+002
+sabe que nao vale nada
+ADD
+Lobista
+Burro
+nabo
+003
+sabe que nao vale nada
+ADD
+Lobista
+Burro
+nabo
+004
+sabe nada
+ADD
+Lobista
+Burro
+nabo
+005
+sabe nada
+ADD
+Lobista
+Burro
+nabo
+006
+sabe nada
+ADD
+Lobista
+Burro
+nabo
+007
+sabe nada
+ADD
+Lobista
+Burro
+nabo
+008
+sabe nada
+ADD
