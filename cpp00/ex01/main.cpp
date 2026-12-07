@@ -18,8 +18,8 @@ int	main(void)
 			p.printList();
 		}
 		else if (command == "EXIT") {
-			std::cout << "> Bye! Everything is lost. Forever..." << std::endl;
-			break;
+			std::cout << "> Bye! Everything is lost. Forever..." << '\n' << std::flush;
+			return 0;
 		}
 		std::cout << "Please input a command: " << std::flush;
 	}

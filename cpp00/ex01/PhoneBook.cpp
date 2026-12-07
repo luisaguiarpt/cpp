@@ -5,23 +5,20 @@ PhoneBook::PhoneBook() { _lastAdded = -1; }
 PhoneBook::~PhoneBook() {}
 
 void PhoneBook::add() {
-
-	if (this->_lastAdded < 7)
+	if (this->_lastAdded == -1)
 		this->_lastAdded++;
-	else
-		this->_lastAdded = 0;
-
-	this->_contacts[this->_lastAdded].setContact();
+	this->_contacts[this->_lastAdded++ % 8].setContact();
 }
 
 void	PhoneBook::printList() {
+	int max = std::min(this->_lastAdded, 8);
 	if (this->_lastAdded == -1) {
 		std::cout << "> No contacts in Phone Book.\n" << std::endl;
 		return ;
 	}
 
 	std::cout << "|  INDEX   |   NAME   | SURNAME  | NICKNAME |" << std::endl;
-	for (int i = 0; i <= this->_lastAdded; i++)
+	for (int i = 0; i < max; i++)
 		this->_contacts[i].printRow(i);
 	std::cout << "\nChoose contact by index: " << std::flush;
 
