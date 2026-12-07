@@ -5,7 +5,8 @@ bool Contact::setContact() {
 
 	while (std::cin.eof() == false) {
 		std::cout << "Please input the first name: " << std::flush;
-		std::getline(std::cin, firstName);
+		if (!std::getline(std::cin, firstName))
+			return false;
 		if (firstName.empty())
 			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
@@ -14,7 +15,8 @@ bool Contact::setContact() {
 
 	while (std::cin.eof() == false) {
 		std::cout << "Please input the last name: " << std::flush;
-		std::getline(std::cin, lastName);
+		if (!std::getline(std::cin, lastName))
+			return false;
 		if (lastName.empty())
 			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
@@ -23,7 +25,8 @@ bool Contact::setContact() {
 
 	while (std::cin.eof() == false) {
 		std::cout << "Please input the nickname: " << std::flush;
-		std::getline(std::cin, nickname);
+		if (!std::getline(std::cin, nickname))
+			return false;
 		if (nickname.empty())
 			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
@@ -32,7 +35,8 @@ bool Contact::setContact() {
 
 	while (std::cin.eof() == false) {
 		std::cout << "Please input the phone number: " << std::flush;
-		std::getline(std::cin, phoneNumber);
+		if (!std::getline(std::cin, phoneNumber))
+			return false;
 		if (phoneNumber.empty())
 			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
@@ -41,7 +45,8 @@ bool Contact::setContact() {
 
 	while (std::cin.eof() == false) {
 		std::cout << "Please input the darkest secret: " << std::flush;
-		std::getline(std::cin, darkestSecret);
+		if (!std::getline(std::cin, darkestSecret))
+			return false;
 		if (darkestSecret.empty())
 			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else

@@ -1,31 +1,34 @@
 #include "PhoneBook.hpp"
 
-PhoneBook::PhoneBook() { _lastAdded = -1; }
+PhoneBook::PhoneBook() { _count = 0; }
 
 PhoneBook::~PhoneBook() {}
 
 void PhoneBook::add() {
-	if (this->_lastAdded == -1)
-		this->_lastAdded++;
-	this->_contacts[this->_lastAdded++ % 8].setContact();
+	this->_contacts[this->_count++ % 8].setContact();
 }
 
 void	PhoneBook::printList() {
-	int max = std::min(this->_lastAdded, 8);
-	if (this->_lastAdded == -1) {
+	if (this->_count == 0) {
 		std::cout << "> No contacts in Phone Book.\n" << std::endl;
 		return ;
 	}
 
+	int listIndex;
+	if (this->_count < 8)
+		listIndex = this->_count;
+	else
+		listIndex = 8;
+
 	std::cout << "|  INDEX   |   NAME   | SURNAME  | NICKNAME |" << std::endl;
-	for (int i = 0; i < max; i++)
+	for (int i = 0; i < listIndex; i++)
 		this->_contacts[i].printRow(i);
 	std::cout << "\nChoose contact by index: " << std::flush;
 
 	std::string	tmp;
 	std::getline(std::cin, tmp);
-	if (tmp.size() == 1 && std::isdigit((int)tmp[0])) {
-		int idx = (int)tmp[0] - '0';
+	if (tmp.size() == 1 && std::isdigit((unsigned char)tmp[0]) && (unsigned char)tmp[0] < 8) {
+		int idx = (unsigned char)tmp[0] - '0';
 		if (!this->_contacts[idx].isEmpty())
 			this->_contacts[idx].printContact();
 		else
