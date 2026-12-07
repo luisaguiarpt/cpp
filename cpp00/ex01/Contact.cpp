@@ -1,55 +1,111 @@
 #include "Contact.hpp"
 
-bool setContact() {
+bool Contact::setContact() {
 	std::string	firstName, lastName, nickname, phoneNumber, darkestSecret;
 
-	std::cout << "Please input the first name: " << std::endl;
 	while (std::cin.eof() == false) {
+		std::cout << "Please input the first name: " << std::flush;
 		std::getline(std::cin, firstName);
 		if (firstName.empty())
-			std::cout << "A contact can't have empty fields. Please try again." << std::endl;
+			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
 			break;
 	}
 
-	std::cout << "Please input the last name: " << std::endl;
 	while (std::cin.eof() == false) {
+		std::cout << "Please input the last name: " << std::flush;
 		std::getline(std::cin, lastName);
 		if (lastName.empty())
-			std::cout << "A contact can't have empty fields. Please try again." << std::endl;
+			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
 			break;
 	}
 
-	std::cout << "Please input the nickname: " << std::endl;
 	while (std::cin.eof() == false) {
+		std::cout << "Please input the nickname: " << std::flush;
 		std::getline(std::cin, nickname);
 		if (nickname.empty())
-			std::cout << "A contact can't have empty fields. Please try again." << std::endl;
+			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
 			break;
 	}
 
-	std::cout << "Please input the phone number: " << std::endl;
 	while (std::cin.eof() == false) {
+		std::cout << "Please input the phone number: " << std::flush;
 		std::getline(std::cin, phoneNumber);
 		if (phoneNumber.empty())
-			std::cout << "A contact can't have empty fields. Please try again." << std::endl;
+			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
 			break;
 	}
 
-	std::cout << "Please input the darkest secret: " << std::endl;
 	while (std::cin.eof() == false) {
+		std::cout << "Please input the darkest secret: " << std::flush;
 		std::getline(std::cin, darkestSecret);
 		if (darkestSecret.empty())
-			std::cout << "A contact can't have empty fields. Please try again." << std::endl;
+			std::cout << "> A contact can't have empty fields. Please try again." << std::endl;
 		else
 			break;
 	}
+
+	this->_firstName = firstName;
+	this->_lastName = lastName;
+	this->_nickname = nickname;
+	this->_phoneNumber = phoneNumber;
+	this->_darkestSecret = darkestSecret;
+
+	std::cout << "> Contact added!\n" << std::endl;
 	return true;
 }
 
-void Contact::printRow() {
-	std::cout << this->_firstName << std::endl;
+void Contact::printField(std::string field, bool limit) {
+	std::string	str;
+
+	if (field == "firstName")
+		str = this->_firstName;
+	else if (field == "lastName")
+		str = this->_lastName;
+	else if (field == "nickname")
+		str = this->_nickname;
+	else if (field == "phoneNumber")
+		str = this->_phoneNumber;
+	else
+		str = this->_darkestSecret;
+
+	if (limit) {
+		str.resize(10, ' ');
+		str.replace(9, 1, ".");
+	}
+
+	std::cout << str << std::flush;
+}
+
+void Contact::printRow(int i) {
+	std::cout << "|         " << i << "|" << std::flush;
+	std::cout << std::setw(10);
+	if (this->_firstName.size() > 10)
+		this->printField("firstName", true);
+	else
+		std::cout << this->_firstName;
+	std::cout << "|";
+	std::cout << std::setw(10);
+	if (this->_lastName.size() > 10)
+		this->printField("lastName", true);
+	else
+		std::cout << this->_lastName;
+	std::cout << "|";
+	std::cout << std::setw(10);
+	if (this->_nickname.size() > 10)
+		this->printField("nickname", true);
+	else
+		std::cout << this->_nickname;
+	std::cout << "|" << std::endl;
+}
+
+void Contact::printContact() {
+	std::cout << this->_firstName << '\n';
+	std::cout << this->_lastName << '\n';
+	std::cout << this->_nickname << '\n';
+	std::cout << this->_phoneNumber << '\n';
+	std::cout << this->_darkestSecret << '\n' << std::endl;
 }

@@ -6,16 +6,22 @@ int	main(void)
 	PhoneBook	p;
 	std::string		command;
 
+	std::cout << "Welcome to your AWESOME Phone Book! \n(Available commands: ADD, SEARCH, EXIT) \n" << std::endl;
+	std::cout << "Please input a command: " << std::flush;
 	while (std::getline(std::cin, command))
 	{
 		if (std::cin.eof())
 			continue;
 		if (command == "ADD")
 			p.add();
-		else if (command == "SEARCH")
+		else if (command == "SEARCH") {
 			p.printList();
-		else if (command == "EXIT")
+		}
+		else if (command == "EXIT") {
+			std::cout << "> Bye! Everything is lost. Forever..." << std::endl;
 			break;
+		}
+		std::cout << "Please input a command: " << std::flush;
 	}
 	return 0;
 }

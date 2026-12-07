@@ -3,6 +3,7 @@
 
 # include <iostream>
 # include <string>
+# include <iomanip>
 
 class Contact {
 	private:
@@ -16,7 +17,9 @@ class Contact {
 		Contact() {}
 		~Contact() {}
 		bool	setContact(); 
-		void	printRow();
+		void	printField(std::string field, bool limit);
+		void	printRow(int i);
+		void	printContact();
 };
 
 #endif
