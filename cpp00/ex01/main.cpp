@@ -12,8 +12,10 @@ int	main(void)
 	{
 		if (std::cin.eof())
 			continue;
-		if (command == "ADD")
-			p.add();
+		if (command == "ADD") {
+			if (!p.add())
+				return 1;
+		}
 		else if (command == "SEARCH") {
 			p.printList();
 		}

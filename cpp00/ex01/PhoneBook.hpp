@@ -13,7 +13,7 @@ class PhoneBook {
 	public:
 		PhoneBook();
 		~PhoneBook();
-		void	add();
+		bool	add();
 		void	printList();
 };
 

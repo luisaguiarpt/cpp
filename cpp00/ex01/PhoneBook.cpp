@@ -5,11 +5,14 @@ PhoneBook::PhoneBook() { _count = 0; }
 
 PhoneBook::~PhoneBook() {}
 
-void PhoneBook::add() {
-	if (!this->_contacts[this->_count % 8].setContact())
+bool	PhoneBook::add() {
+	if (!this->_contacts[this->_count % 8].setContact()) {
 		std::cout << "> No contact was added." << std::endl;
+		return false;
+	}
 	else
 		this->_count++;
+	return true;
 }
 
 void	PhoneBook::printList() {
