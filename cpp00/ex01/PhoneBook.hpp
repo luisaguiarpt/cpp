@@ -14,7 +14,7 @@ class PhoneBook {
 		PhoneBook();
 		~PhoneBook();
 		bool	add();
-		void	printList();
+		void	printList() const;
 };
 
 #endif

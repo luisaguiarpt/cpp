@@ -15,10 +15,10 @@ class Contact {
 		Contact() {}
 		~Contact() {}
 		bool	setContact(); 
-		void	printField(std::string field, bool limit);
-		void	printRow(int i);
-		void	printContact();
-		bool	isEmpty();
+		void	printField(std::string field, bool limit) const;
+		void	printRow(int i) const;
+		void	printContact() const;
+		bool	isEmpty() const;
 };
 
 #endif

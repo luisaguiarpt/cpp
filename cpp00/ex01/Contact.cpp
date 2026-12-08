@@ -65,7 +65,7 @@ bool Contact::setContact() {
 	return true;
 }
 
-void Contact::printField(std::string field, bool limit) {
+void Contact::printField(std::string field, bool limit) const {
 	std::string	str;
 
 	if (field == "firstName")
@@ -87,7 +87,7 @@ void Contact::printField(std::string field, bool limit) {
 	std::cout << str << std::flush;
 }
 
-void Contact::printRow(int i) {
+void Contact::printRow(int i) const {
 	std::cout << "|         " << i << "|" << std::flush;
 	std::cout << std::setw(10);
 	if (this->_firstName.size() > 10)
@@ -109,7 +109,7 @@ void Contact::printRow(int i) {
 	std::cout << "|" << std::endl;
 }
 
-void Contact::printContact() {
+void Contact::printContact() const {
 	std::cout << this->_firstName << '\n';
 	std::cout << this->_lastName << '\n';
 	std::cout << this->_nickname << '\n';
@@ -117,7 +117,7 @@ void Contact::printContact() {
 	std::cout << this->_darkestSecret << '\n' << std::endl;
 }
 
-bool Contact::isEmpty() {
+bool Contact::isEmpty() const {
 	if (this->_firstName.empty())
 		return (true);
 	return (false);

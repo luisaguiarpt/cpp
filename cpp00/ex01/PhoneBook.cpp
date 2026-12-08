@@ -15,7 +15,7 @@ bool	PhoneBook::add() {
 	return true;
 }
 
-void	PhoneBook::printList() {
+void	PhoneBook::printList() const {
 	if (this->_count == 0) {
 		std::cout << "> No contacts in Phone Book.\n" << std::endl;
 		return ;
