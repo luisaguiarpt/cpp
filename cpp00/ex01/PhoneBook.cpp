@@ -1,11 +1,13 @@
 #include "PhoneBook.hpp"
+#include <cctype>
 
 PhoneBook::PhoneBook() { _count = 0; }
 
 PhoneBook::~PhoneBook() {}
 
 void PhoneBook::add() {
-	this->_contacts[this->_count++ % 8].setContact();
+	if (!this->_contacts[this->_count++ % 8].setContact())
+		std::cout << "> No contact was added." << std::endl;
 }
 
 void	PhoneBook::printList() {
@@ -27,7 +29,7 @@ void	PhoneBook::printList() {
 
 	std::string	tmp;
 	std::getline(std::cin, tmp);
-	if (tmp.size() == 1 && std::isdigit((unsigned char)tmp[0]) && (unsigned char)tmp[0] < 8) {
+	if (tmp.size() == 1 && std::isdigit((unsigned char)tmp[0]) && (unsigned char)tmp[0] - '0' < 8) {
 		int idx = (unsigned char)tmp[0] - '0';
 		if (!this->_contacts[idx].isEmpty())
 			this->_contacts[idx].printContact();

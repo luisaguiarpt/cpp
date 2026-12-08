@@ -1,9 +1,11 @@
 #include "Contact.hpp"
+# include <iostream>
+# include <iomanip>
 
 bool Contact::setContact() {
 	std::string	firstName, lastName, nickname, phoneNumber, darkestSecret;
 
-	while (std::cin.eof() == false) {
+	while (true) {
 		std::cout << "Please input the first name: " << std::flush;
 		if (!std::getline(std::cin, firstName))
 			return false;
@@ -13,7 +15,7 @@ bool Contact::setContact() {
 			break;
 	}
 
-	while (std::cin.eof() == false) {
+	while (true) {
 		std::cout << "Please input the last name: " << std::flush;
 		if (!std::getline(std::cin, lastName))
 			return false;
@@ -23,7 +25,7 @@ bool Contact::setContact() {
 			break;
 	}
 
-	while (std::cin.eof() == false) {
+	while (true) {
 		std::cout << "Please input the nickname: " << std::flush;
 		if (!std::getline(std::cin, nickname))
 			return false;
@@ -33,7 +35,7 @@ bool Contact::setContact() {
 			break;
 	}
 
-	while (std::cin.eof() == false) {
+	while (true) {
 		std::cout << "Please input the phone number: " << std::flush;
 		if (!std::getline(std::cin, phoneNumber))
 			return false;
@@ -43,7 +45,7 @@ bool Contact::setContact() {
 			break;
 	}
 
-	while (std::cin.eof() == false) {
+	while (true) {
 		std::cout << "Please input the darkest secret: " << std::flush;
 		if (!std::getline(std::cin, darkestSecret))
 			return false;
