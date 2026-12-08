@@ -8,8 +8,12 @@ int	main(void)
 
 	std::cout << "Welcome to your AWESOME Phone Book! \n(Available commands: ADD, SEARCH, EXIT) \n" << std::endl;
 	std::cout << "Please input a command: " << std::flush;
-	while (std::getline(std::cin, command))
+	while (true)
 	{
+		if (!std::getline(std::cin, command)) {
+			std::cout << std::endl;
+			return 0;
+		}
 		if (std::cin.eof())
 			continue;
 		if (command == "ADD") {
