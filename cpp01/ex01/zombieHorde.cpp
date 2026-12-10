@@ -5,6 +5,7 @@
 Zombie*	zombieHorde(int N, std::string name) {
 	if (N <= 0) {
 		std::cout << "Can't create zero or less zombies..." << std::endl;
+		return 0;
 	}
 	Zombie* horde = new Zombie[N];
 
