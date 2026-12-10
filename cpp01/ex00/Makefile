@@ -2,12 +2,12 @@ VERSION = -std=c++98
 CC98 = c++
 C98FLAGS = -Wall -Wextra -Werror -g
 
-HEADERS = PhoneBook.hpp Contact.hpp
-SRCS = main.cpp PhoneBook.cpp Contact.cpp
+HEADERS = Zombie.hpp
+SRCS = main.cpp Zombie.cpp newZombie.cpp randomChump.cpp
 
 OBJS=$(SRCS:%.cpp=%.o)
 
-NAME=phonebook
+NAME=zombie
 
 all: $(NAME)
 
