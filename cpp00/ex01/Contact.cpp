@@ -2,6 +2,10 @@
 # include <iostream>
 # include <iomanip>
 
+Contact::Contact() {}
+
+Contact::~Contact() {}
+
 bool Contact::setContact() {
 	std::string	firstName, lastName, nickname, phoneNumber, darkestSecret;
 

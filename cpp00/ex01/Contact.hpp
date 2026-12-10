@@ -12,8 +12,8 @@ class Contact {
 		std::string	_darkestSecret;
 
 	public:
-		Contact() {}
-		~Contact() {}
+		Contact();
+		~Contact();
 		bool	setContact(); 
 		void	printField(std::string field, bool limit) const;
 		void	printRow(int i) const;

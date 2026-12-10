@@ -8,7 +8,7 @@ class Zombie {
 		std::string	_name;
 
 	public:
-		Zombie() {}
+		Zombie();
 		~Zombie(); 
 		void	name(std::string name);
 		void	announce(void) const;

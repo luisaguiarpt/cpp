@@ -2,6 +2,8 @@
 #include <iostream>
 #include <string>
 
+Zombie::Zombie() {}
+
 Zombie::~Zombie() {
 	std::cout << "Zombie <" << this->_name << "> has been destroyed." << std::endl;
 }
