@@ -1,5 +1,8 @@
 #include "Zombie.hpp"
 
 int	main(void) {
-	Zombie	chump("RandomChump");
+	Zombie*	zombie = new Zombie("Zombie");
+	zombie->announce();
+	randomChump("RandomChump");
+	delete zombie;
 }

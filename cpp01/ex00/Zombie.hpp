@@ -9,7 +9,7 @@ class Zombie {
 
 	public:
 		Zombie(std::string name) : _name(name) {}
-		~Zombie();
+		~Zombie(); 
 		void	announce(void);
 };
 
