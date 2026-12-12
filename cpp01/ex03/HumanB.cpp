@@ -11,7 +11,9 @@ void	HumanB::setWeapon(Weapon& weapon) {
 }
 
 void	HumanB::attack() const {
-	if (this->_weapon == 0)
+	if (this->_weapon == 0) {
+		std::cout << this->_name << " has no weapon :(" << std::endl;
 		return;
+	}
 	std::cout << this->_name << " attacks with their " << this->_weapon->getType() << std::endl;
 }
