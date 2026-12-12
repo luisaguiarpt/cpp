@@ -2,9 +2,7 @@
 #include <string>
 #include <iostream>
 
-HumanB::HumanB(std::string name) {
-	this->_name = name;
-}
+HumanB::HumanB(std::string name) : _name(name), _weapon(0) {};
 
 HumanB::~HumanB() {};
 
