@@ -7,7 +7,7 @@ HumanB::HumanB(std::string name) : _name(name), _weapon(0) {};
 HumanB::~HumanB() {};
 
 void	HumanB::setWeapon(Weapon& weapon) {
-	*this->_weapon = weapon;
+	this->_weapon = &weapon;
 }
 
 void	HumanB::attack() const {
