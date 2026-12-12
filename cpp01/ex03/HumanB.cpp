@@ -2,9 +2,9 @@
 #include <string>
 #include <iostream>
 
-HumanB::HumanB(std::string name) : _name(name), _weapon(0) {};
+HumanB::HumanB(std::string name) : _name(name), _weapon(0) {}
 
-HumanB::~HumanB() {};
+HumanB::~HumanB() {}
 
 void	HumanB::setWeapon(Weapon& weapon) {
 	this->_weapon = &weapon;
