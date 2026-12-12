@@ -6,7 +6,7 @@ SRCS = main.cpp
 
 OBJS=$(SRCS:%.cpp=%.o)
 
-NAME=hi_thi_is_brain
+NAME=hi_this_is_brain
 
 all: $(NAME)
 
