@@ -20,7 +20,7 @@ void	ft_replace(const std::ifstream& in_file, std::ofstream& out_file,
 		else {
 			out_file << content.substr(pos, match - pos);
 			out_file << _with_;
-			pos = pos + match + _replace_.size();
+			pos = match + _replace_.size();
 		}
 	}
 }

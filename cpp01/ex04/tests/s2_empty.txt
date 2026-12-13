@@ -1,0 +1,6 @@
+The word [HELP] should disappear.
+
+[HELP]
+[HELP]
+[HELP]
+[HELP]
