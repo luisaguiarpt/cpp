@@ -5,7 +5,7 @@
 
 int	main(int ac, char **av) {
 	if (ac != 4) {
-		std::cout << "Usage: <filename> <replace> <with>" << std::endl;
+		std::cerr << "Usage: <filename> <replace> <with>" << std::endl;
 		return 1;
 	}
 
