@@ -10,7 +10,7 @@ int	main(int ac, char **av) {
 	}
 
 	if ((std::string)av[2] == "") {
-		std::cout << "Can't replace empty strings." << std::endl;
+		std::cerr << "Can't replace empty strings." << std::endl;
 		return 1;
 	}
 
@@ -20,7 +20,12 @@ int	main(int ac, char **av) {
 
 	std::ifstream	in_file(in_filename.c_str());
 	if (!in_file.is_open()) {
-		std::cout << "Couldn't open file. Check and try again." << std::endl;
+		std::cerr << "Couldn't open file. Check and try again." << std::endl;
+		return 1;
+	}
+	in_file.peek();
+	if (in_file.bad() == 1) {
+		std::cerr << "File isn't valid. Check and try again." << std::endl;
 		return 1;
 	}
 
@@ -29,7 +34,7 @@ int	main(int ac, char **av) {
 
 	std::ofstream	out_file(out_filename.c_str());
 	if (!out_file.is_open()) {
-		std::cout << "Couldn't create new file. Check current directory and try again." << std::endl;
+		std::cerr << "Couldn't create new file. Check current directory and try again." << std::endl;
 		return 1;
 	}
 
