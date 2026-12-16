@@ -7,14 +7,15 @@ Fixed::Fixed() : _number_value(0) {
 	std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(const Fixed& other) : _number_value(other._number_value) {
-	std::cout << "Copy constructor called" << std::endl;
+Fixed::Fixed(const Fixed& other) {
+ 	std::cout << "Copy constructor called" << std::endl;
+	*this = other;
 }
 
 Fixed& Fixed::operator=(const Fixed& other) {
-	std::cout << "Copy assignment constructor called" << std::endl;
+	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &other)
-		_number_value = other._number_value;
+		setRawBits(other.getRawBits());
 	return (*this);
 }
 

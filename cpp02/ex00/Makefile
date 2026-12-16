@@ -13,7 +13,7 @@ NAME=fixed
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC98) $(C98FLAGS) $(OBJS) -o $@
+	$(CC98) $(C98FLAGS) $(VERSION) $(OBJS) -o $@
 
 %.o: %.cpp $(HEADERS)
 	$(CC98) $(C98FLAGS) $(VERSION) -c $< -o $@
