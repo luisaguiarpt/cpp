@@ -7,7 +7,7 @@ Fixed::Fixed() : _number_value(0) {
 	std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(const Fixed& other) {
+Fixed::Fixed(const Fixed& other) : _number_value(0) {
  	std::cout << "Copy constructor called" << std::endl;
 	*this = other;
 }
