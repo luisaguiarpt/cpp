@@ -23,6 +23,6 @@ class Fixed {
 		int		toInt(void) const;
 };
 
-std::stream &operator<<(std::ostream &os, Fixed const &fixed);
+std::ostream &operator<<(std::ostream &os, Fixed const &fixed);
 
 #endif

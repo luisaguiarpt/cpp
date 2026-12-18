@@ -8,7 +8,7 @@ Fixed::Fixed() : _number_value(0) {
 }
 
 Fixed::Fixed(const int n) {
-	_number_value = number << _fractional_bits;
+	_number_value = n << _fractional_bits;
 	std::cout << "Int constructor called" << std::endl;
 }
 
