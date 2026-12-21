@@ -16,7 +16,7 @@ Fixed::Fixed(const Fixed& other) : _number_value(0) {
 Fixed& Fixed::operator=(const Fixed& other) {
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &other)
-		setRawBits(other.getRawBits());
+		_number_value = other._number_value;
 	return (*this);
 }
 
