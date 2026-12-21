@@ -10,10 +10,10 @@ class Fixed {
 
 	public:
 		Fixed();
-		Fixed(const int n);
-		Fixed(const float f);
 		Fixed(const Fixed& other);
 		Fixed& operator=(const Fixed& other);
+		Fixed(const int n);
+		Fixed(const float f);
 		~Fixed();
 
 		int		getRawBits(void) const;
@@ -23,6 +23,6 @@ class Fixed {
 		int		toInt(void) const;
 };
 
-std::ostream &operator<<(std::ostream &os, Fixed const &fixed);
+std::ostream&	operator<<(std::ostream& os, const Fixed& fixed);
 
 #endif
