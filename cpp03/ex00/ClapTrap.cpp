@@ -3,13 +3,16 @@
 #include <climits>
 
 // Constructors
-ClapTrap::ClapTrap() : _name("Ghost"), _hitPoints(0), _energyPoints(10), _attackDamage(0) {
+ClapTrap::ClapTrap() : _name("Ghost"), _hitPoints(10), _energyPoints(10), _attackDamage(0) {
 	std::cout << I_GREY << "Constructor called" << RESET << std::endl;
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has appeared from the Aether! (HP: " << B_RED
+		<< _hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED
+		<< _attackDamage << RESET << ")" << std::endl;
 }
 
 ClapTrap::ClapTrap(std::string name) : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0) {
 	std::cout << I_GREY << "Constructor called" << RESET << std::endl;
-	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has appeared from the Aether! (HP:" << B_RED
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has appeared from the sky! (HP: " << B_RED
 		<< _hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED
 		<< _attackDamage << RESET << ")" << std::endl;
 }
@@ -20,7 +23,7 @@ ClapTrap::ClapTrap(const ClapTrap& other) {
 	_hitPoints = other._hitPoints;
 	_energyPoints = other._energyPoints;
 	_attackDamage = other._attackDamage;
-	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has kagebunshinnojutsu'd! (HP:" << B_RED <<
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has kagebunshinnojutsu'd! (HP: " << B_RED <<
 		_hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED <<
 		_attackDamage << RESET << ")" << std::endl;
 }
@@ -33,7 +36,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other) {
 	_energyPoints = other._energyPoints;
 	_attackDamage = other._attackDamage;
 
-	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has kagebunshinnojutsu'd! (HP:" << B_RED <<
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has kagebunshinnojutsu'd! (HP: " << B_RED <<
 		_hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED <<
 		_attackDamage << RESET << ")" << std::endl;
 
@@ -42,7 +45,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other) {
 
 ClapTrap::~ClapTrap() {
 	std::cout << I_GREY << "Destructor called" << RESET << std::endl;
-	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has shinu'd! (HP:" << B_RED <<
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has shinu'd! (HP: " << B_RED <<
 		_hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED <<
 		_attackDamage << RESET << ")" << std::endl;
 }
@@ -84,7 +87,7 @@ void	ClapTrap::beRepaired(unsigned int amount) {
 			<< std::endl;
 		return ;
 	}
-	if (amount > UINT_MAX) {
+	if (amount > UINT_MAX - _hitPoints) {
 		amount = UINT_MAX - _hitPoints;
 		_hitPoints = UINT_MAX;
 	}
