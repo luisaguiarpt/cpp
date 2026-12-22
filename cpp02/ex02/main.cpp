@@ -17,6 +17,7 @@ int	main(void) {
 
 	return (0);
 }
+
 // int	main(void) {
 // 	Fixed		a;
 // 	Fixed const	b(10);
