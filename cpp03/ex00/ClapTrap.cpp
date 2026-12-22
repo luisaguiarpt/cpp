@@ -1,0 +1,71 @@
+#include "ClapTrap.hpp"
+#include <string>
+
+// Constructors
+ClapTrap::ClapTrap(std::string name) : _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0) {}
+
+ClapTrap::ClapTrap(const ClapTrap& other) {
+	std::cout << "Copy constructor called" << std::endl;
+	*this = other;
+}
+
+ClapTrap& ClapTrap::operator=(const ClapTrap& other) {
+	std::cout << "Copy assignment operator called" << std::endl;
+	_name = other._name;
+	_hitPoints = other._hitPoints;
+	_energyPoints = other._energyPoints;
+	_attackDamage = other._attackDamage;
+
+	return (*this);
+}
+
+ClapTrap::~ClapTrap() {}
+
+// Public member functions
+void	ClapTrap::attack(const std::string& target) {
+	if (_hitPoints == 0) {
+		std::cout << "ClapTrap " << B_GREEN << _name << RESET << " can't be repaired. Is dead..."
+			<< std::endl;
+		return ;
+	}
+	else if (_energyPoints == 0) {
+		std::cout << "ClapTrap " << B_GREEN << _name << RESET << " can't attack. It has no energy left..."
+			<< std::endl;
+		return ;
+	}
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " attacks " << B_GREEN << target << RESET
+		<< ", causing " << B_RED << _attackDamage << RESET << " points of damage!" << std::endl;
+	_energyPoints--;
+}
+
+void	ClapTrap::takeDamage(unsigned int amount) {
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " takes " << B_RED << amount << RESET
+		<< " points of damage!" << std::endl;
+	if (static_cast<unsigned int>(_hitPoints) <= amount)
+		_hitPoints = 0;
+	else
+		_hitPoints -= amount;
+}
+
+void	ClapTrap::beRepaired(unsigned int amount) {
+	if (_hitPoints == 0) {
+		std::cout << "ClapTrap " << B_GREEN << _name << RESET << " can't be repaired. Is dead..."
+			<< std::endl;
+		return ;
+	}
+	else if (_energyPoints == 0) {
+		std::cout << "ClapTrap " << B_GREEN << _name << RESET << " can't be repaired. It has no energy left..."
+			<< std::endl;
+		return ;
+	}
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << "'s health is restored by " << B_RED
+		<< amount << RESET << " points!" << std::endl;
+	_hitPoints += amount;
+	_energyPoints--;
+}
+
+void	ClapTrap::displayStats() const {
+	std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has " << B_RED
+		<< _hitPoints << RESET << " health points and " << B_RED << _energyPoints
+		<< RESET << " energy points." << std::endl;
+}
