@@ -11,4 +11,11 @@ int	main(void) {
 
 	scavenger.attack("Zombie");
 	moldy.guardGate();
+	moldy.displayStats();
+
+	for (int i = 0; i < 51; i++) {
+		moldy.attack("someone or something");
+		moldy.takeDamage(1);
+	}
+	moldy.displayStats();
 }

@@ -38,14 +38,14 @@ ScavTrap&	ScavTrap::operator=(const ScavTrap& other) {
 	std::cout << I_GREY << "ScavTrap copy assignment operator called" << RESET << std::endl;
 
 	if (this != &other) {
-		std::cout << "ScavTrap " << B_GREEN << _name << RESET << " is copied! (HP: " << B_RED
-			<< _hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED
-			<< _attackDamage << RESET << ")" << std::endl;
-
 		_name = other._name;
 		_hitPoints = other._hitPoints;
 		_energyPoints = other._energyPoints;
 		_attackDamage = other._attackDamage;
+
+		std::cout << "ScavTrap " << B_GREEN << _name << RESET << " is copied! (HP: " << B_RED
+			<< _hitPoints << RESET << " | EP: " << B_RED << _energyPoints << RESET << " | Atk: " << B_RED
+			<< _attackDamage << RESET << ")" << std::endl;
 	}
 	else
 		std::cout << "ScavTrap " << B_GREEN << _name << RESET << " has self-assigned (uff)..." << std::endl;
