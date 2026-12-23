@@ -22,5 +22,8 @@ int	main(void) {
 
 	FragTrap	fraggie("Fraggie");
 	fraggie.attack("Scabbie");
-	fraggie.highFiveGuys();
+	fraggie.highFivesGuys();
+
+	ScavTrap	scav("S");
+	FragTrap	frag("F");
 }

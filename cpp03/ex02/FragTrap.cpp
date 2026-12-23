@@ -55,24 +55,10 @@ FragTrap&	FragTrap::operator=(const FragTrap& other) {
 
 FragTrap::~FragTrap() {
 	std::cout << I_GREY << "FragTrap destructor called" << RESET << std::endl;
+
+	std::cout << "FragTrap " << B_GREEN << _name << RESET << " was obliterated!" << std::endl;
 }
 
-void	FragTrap::attack(const std::string& target) {
-	if (_hitPoints == 0) {
-		std::cout << "FragTrap " << B_GREEN << _name << RESET << " can't attack. Is dead..."
-			<< std::endl;
-		return ;
-	}
-	else if (_energyPoints == 0) {
-		std::cout << "FragTrap " << B_GREEN << _name << RESET << " can't attack. It has no energy left..."
-			<< std::endl;
-		return ;
-	}
-	std::cout << "FragTrap " << B_GREEN << _name << RESET << " attacks " << B_GREEN << target << RESET
-		<< ", causing " << B_RED << _attackDamage << RESET << " points of damage!" << std::endl;
-	_energyPoints--;
-}
- 
-void	FragTrap::highFiveGuys() {
+void	FragTrap::highFivesGuys() {
 	std::cout << "FragTrap " << B_GREEN << _name << RESET << " is on a High Five frenzy!" << std::endl;
 }
