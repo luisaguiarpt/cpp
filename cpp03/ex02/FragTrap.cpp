@@ -2,7 +2,7 @@
 #include "ClapTrap.hpp"
 
 
-FragTrap::FragTrap() : ClapTrap("Fragster") {
+FragTrap::FragTrap() : ClapTrap("Default constructor Fragster") {
 	std::cout << I_GREY << "FragTrap default constructor called" << RESET << std::endl;
 
 	_hitPoints = 100;
