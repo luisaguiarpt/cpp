@@ -16,12 +16,19 @@ int	main(void) {
 
 	ClapTrap	clap = frag;
 
-	for (int i = 0; i < 99; i++)
+	fragless.beRepaired(10);
+	for (int i = 0; i < 98; i++)
 		fragless.attack("that dude");
 	fragless.displayStats();
 	fragless.attack("that dude again");
-	fragless.takeDamage(90);
+	fragless.takeDamage(100);
 	fragless.attack("poor guy");
+	fragless.beRepaired(10);
 
-	fragless = fragless;
+	FragTrap&	frag_ref = fragless;
+	fragless = frag_ref;
+	fraggie.displayStats();
+
+	ScavTrap	scabbie("Scabbie");
+	scabbie.guardGate();
 }
