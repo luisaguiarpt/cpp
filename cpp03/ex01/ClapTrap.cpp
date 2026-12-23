@@ -36,7 +36,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other) {
 	std::cout << I_GREY << "ClapTrap copy assignment operator called" << RESET << std::endl;
 
 	if (this == &other) {
-		std::cout << "ScavTrap " << B_GREEN << _name << RESET << " has self-assigned (uff)..." << std::endl;
+		std::cout << "ClapTrap " << B_GREEN << _name << RESET << " has self-assigned (uff)..." << std::endl;
 		return (*this);
 	}
 	_name = other._name;
