@@ -2,8 +2,8 @@ VERSION = -std=c++98
 CC98 = c++
 C98FLAGS = -Wall -Wextra -Werror -g
 
-HEADERS = Animal.hpp Cat.hpp
-SRCS = main.cpp Animal.cpp Cat.cpp
+HEADERS = Animal.hpp Cat.hpp Dog.hpp
+SRCS = main.cpp Animal.cpp Cat.cpp Dog.cpp
 
 
 OBJS=$(SRCS:%.cpp=%.o)

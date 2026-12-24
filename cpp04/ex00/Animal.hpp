@@ -10,7 +10,7 @@
 
 class Animal {
 	protected:
-		std::string	_type;
+		std::string	type;
 
 	public:
 		Animal();
@@ -18,7 +18,8 @@ class Animal {
 		Animal&	operator=(const Animal& other);
 		~Animal();
 
-		void	makeSound();
+		virtual std::string	getType() const;
+		virtual void		makeSound() const;
 };
 
 #endif

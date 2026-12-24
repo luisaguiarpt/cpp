@@ -9,7 +9,7 @@ Animal::Animal() {
 Animal::Animal(const Animal& other) {
 	std::cout << I_GREY << "Animal copy constructor called" << RESET << std::endl;
 
-	_type = other._type;
+	type = other.type;
 }
 
 Animal&	Animal::operator=(const Animal& other) {
@@ -17,7 +17,7 @@ Animal&	Animal::operator=(const Animal& other) {
 
 	if (this == &other)
 		std::cout << "Animal instance attempted self-assignment" << std::endl;
-	_type = other._type;
+	type = other.type;
 	return (*this);
 }
 
@@ -25,6 +25,10 @@ Animal::~Animal() {
 	std::cout << I_GREY << "Animal destructor called" << RESET << std::endl;
 }
 
-void	Animal::makeSound() {
+std::string	Animal::getType() const {
+	return (type);
+}
+
+void	Animal::makeSound() const {
 	std::cout << "*animal sound*" << std::endl;
 }
