@@ -27,6 +27,6 @@ WrongCat&	WrongCat::operator=(const WrongCat& other) {
 	return (*this);
 }
 
-// void	WrongCat::makeSound() const {
-// 	std::cout << B_GREEN << type << RESET << ": \"RAAAAWWWWRRR..\"" << std::endl;
-// }
+void	WrongCat::makeSound() const {
+	std::cout << B_GREEN << type << RESET << ": \"RAAAAWWWWRRR..\"" << std::endl;
+}
