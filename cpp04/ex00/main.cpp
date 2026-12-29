@@ -24,19 +24,6 @@ int	main(void) {
 	}
 	{
 		std::cout << "\nMore tests:\n" << std::endl;
-		Animal	euchariot;
-		Animal	zygote(euchariot);
-
-		euchariot = zygote;
-
-		Cat		ruca;
-		ruca.makeSound();
-
-		Dog		sally;
-		sally.makeSound();
-	}
-	{
-		std::cout << "\nMore tests:\n" << std::endl;
 		const Animal*	doubu = new Animal();
 		const Animal*	neko = new Cat();
 		const Animal*	inu;
