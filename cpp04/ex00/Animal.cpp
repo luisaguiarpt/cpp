@@ -4,6 +4,8 @@
 
 Animal::Animal() {
 	std::cout << I_GREY << "Animal default constructor called" << RESET << std::endl;
+
+	type = "Animal";
 }
 
 Animal::Animal(const Animal& other) {

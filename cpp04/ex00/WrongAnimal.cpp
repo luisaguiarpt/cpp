@@ -4,6 +4,8 @@
 
 WrongAnimal::WrongAnimal() {
 	std::cout << I_GREY << "WrongAnimal default constructor called" << RESET << std::endl;
+	
+	type = "Wrong Animal";
 }
 
 WrongAnimal::WrongAnimal(const WrongAnimal& other) {
