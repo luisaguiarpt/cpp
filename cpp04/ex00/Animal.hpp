@@ -16,7 +16,7 @@ class Animal {
 		Animal();
 		Animal(const Animal& other);
 		Animal&	operator=(const Animal& other);
-		~Animal();
+		virtual	~Animal();
 
 		virtual std::string	getType() const;
 		virtual void		makeSound() const;

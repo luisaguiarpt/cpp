@@ -16,6 +16,10 @@ int	main(void) {
 	i->makeSound();
 	meta->makeSound();
 
+	delete meta;
+	delete i;
+	delete j;
+
 	return (0);
 }
 // int	main(void) {
