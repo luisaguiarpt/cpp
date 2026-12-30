@@ -36,6 +36,7 @@ int	main(void) {
 		std::cout << "Create cats:" << std::endl;
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		Cat	miau;
+		miau.imagine(0, "life's good");
 		std::cout << B_RED << "Gato (copy of miau):" << RESET << std::endl;
 		Cat	gato = miau;
 
@@ -81,6 +82,10 @@ int	main(void) {
 		bobby->thinkThings(-1);
 
 		delete bobby;
+
+		Dog		charlie;
+		Dog		vildemaspertino(charlie);
+		vildemaspertino = charlie;
 	}
 	return (0);
 }
