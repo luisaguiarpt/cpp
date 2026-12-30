@@ -12,7 +12,7 @@ Dog::Dog() : Animal() {
 Dog::Dog(const Dog& other) : Animal(other) {
 	std::cout << I_GREY << "Dog copy constructor called" << RESET << std::endl;
 
-	_thoughts = new Brain;
+	_thoughts = new Brain(*other._thoughts);
 }
 
 Dog::~Dog() {
@@ -28,8 +28,7 @@ Dog&	Dog::operator=(const Dog& other) {
 		std::cout << "Dog attempted self-assignment" << std::endl;
 	else {
 		Animal::operator=(other);
-		delete	_thoughts;
-		_thoughts = new Brain;
+		*_thoughts = *other._thoughts;
 	}
 	return (*this);
 }

@@ -8,7 +8,7 @@
 
 int	main(void) {
 	{
-		std::cout << "Subject tests:\n" << std::endl;
+		std::cout << "Subject example:\n" << std::endl;
 		const Animal*	j = new Dog();
 		const Animal*	i = new Cat();
 
@@ -16,6 +16,23 @@ int	main(void) {
 		delete i;
 	}
 	{
+		std::cout << "\nSubject requested tests:\n" << std::endl;
+
+		Animal*	pound[4];
+
+		for (int i = 0; i < 4; i++) {
+			if (i < 2)
+				pound[i] = new Cat;
+			else
+				pound[i] = new Dog;
+		}
+		for (int i = 0; i < 4; i++)
+			pound[i]->makeSound();
+		for (int i = 0; i < 4; i++)
+			delete pound[i];
+	}
+	{
+		std::cout << "\nAdditional tests (shallowness check):\n" << std::endl;
 		std::cout << "Create cats:\n" << std::endl;
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		Cat	miau;

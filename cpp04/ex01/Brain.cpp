@@ -28,9 +28,13 @@ Brain&	Brain::operator=(const Brain& other) {
 }
 
 void	Brain::setIdea(int i, std::string idea) {
+	if (i < 0 || i > 99)
+		std::cout << "Not enough brain power" << std::endl;
 	ideas[i] = idea;
 }
 
 void	Brain::printIdea(int i) {
+	if (i < 0 || i > 99)
+		std::cout << "No such idea" << std::endl;
 	std::cout << "Idea " << B_RED << i << RESET << ": " << B_GREEN << this->ideas[i] << RESET << std::endl;
 }

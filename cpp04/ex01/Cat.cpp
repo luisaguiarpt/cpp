@@ -12,7 +12,7 @@ Cat::Cat() : Animal() {
 Cat::Cat(const Cat& other) : Animal(other) {
 	std::cout << I_GREY << "Cat copy constructor called" << RESET << std::endl;
 
-	_thoughts = new Brain;
+	_thoughts = new Brain(*other._thoughts);
 }
 
 Cat::~Cat() {
@@ -28,8 +28,7 @@ Cat&	Cat::operator=(const Cat& other) {
 		std::cout << "Cat attempted self-assignment" << std::endl;
 	else {
 		Animal::operator=(other);
-		delete	_thoughts;
-		_thoughts = new Brain;
+		*_thoughts = *other._thoughts;
 	}
 	return (*this);
 }
