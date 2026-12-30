@@ -23,7 +23,8 @@ Cat&	Cat::operator=(const Cat& other) {
 
 	if (this == &other)
 		std::cout << "Cat attempted self-assignment" << std::endl;
-	type = other.type;
+	else
+		Animal::operator=(other);
 	return (*this);
 }
 

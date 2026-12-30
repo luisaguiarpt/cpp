@@ -8,7 +8,7 @@ WrongCat::WrongCat() : WrongAnimal() {
 	type = "WrongCat";
 }
 
-WrongCat::WrongCat(const WrongCat& other) : WrongAnimal() {
+WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {
 	std::cout << I_GREY << "WrongCat copy constructor called" << RESET << std::endl;
 
 	type = other.type;
@@ -23,7 +23,8 @@ WrongCat&	WrongCat::operator=(const WrongCat& other) {
 
 	if (this == &other)
 		std::cout << "WrongCat attempted self-assignment" << std::endl;
-	type = other.type;
+	else
+		WrongAnimal::operator=(other);
 	return (*this);
 }
 
