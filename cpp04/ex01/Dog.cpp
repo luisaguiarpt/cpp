@@ -1,0 +1,38 @@
+#include "Dog.hpp"
+#include <string>
+#include <iostream>
+
+Dog::Dog() : Animal() {
+	std::cout << I_GREY << "Dog default constructor called" << RESET << std::endl;
+
+	type = "Dog";
+	_thoughts = new Brain;
+}
+
+Dog::Dog(const Dog& other) : Animal(other) {
+	std::cout << I_GREY << "Dog copy constructor called" << RESET << std::endl;
+}
+
+Dog::~Dog() {
+	std::cout << I_GREY << "Dog destructor called" << RESET << std::endl;
+
+	delete _thoughts;
+}
+
+Dog&	Dog::operator=(const Dog& other) {
+	std::cout << I_GREY << "Dog copy assignment operator called" << RESET << std::endl;
+
+	if (this == &other)
+		std::cout << "Dog attempted self-assignment" << std::endl;
+	else
+		Animal::operator=(other);
+	return (*this);
+}
+
+void	Dog::makeSound() const {
+	std::cout << B_GREEN << type << RESET << ": \"woof!\"" << std::endl;
+}
+
+void	Dog::thinkThings(int i) const {
+	_thoughts->printIdea(i);
+}

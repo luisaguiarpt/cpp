@@ -1,0 +1,32 @@
+#include "Brain.hpp"
+#include <iostream>
+
+Brain::Brain() {
+	std::cout << I_GREY << "Brain default constructor called" << RESET << std::endl;
+
+	for (int i = 0; i < 100; i++)
+		ideas[i] = "*grii grii*";
+}
+
+Brain::Brain(const Brain& other) {
+	std::cout << I_GREY << "Brain copy constructor called" << RESET << std::endl;
+
+	for (int i = 0; i < 100; i++)
+		this->ideas[i] = other.ideas[i];
+}
+
+Brain::~Brain() {
+	std::cout << I_GREY << "Brain destructor called" << RESET << std::endl;
+}
+
+Brain&	Brain::operator=(const Brain& other) {
+	std::cout << I_GREY << "Brain copy assignment operator called" << RESET << std::endl;
+
+	for (int i = 0; i < 100; i++)
+		this->ideas[i] = other.ideas[i];
+	return (*this);
+}
+
+void	Brain::printIdea(int i) {
+	std::cout << "Idea " << B_RED << i << RESET << ": " << B_GREEN << this->ideas[i] << RESET << std::endl;
+}
