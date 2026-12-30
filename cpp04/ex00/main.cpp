@@ -25,21 +25,35 @@ int	main(void) {
 	{
 		std::cout << "\nSubject tests 2:\n" << std::endl;
 		const WrongAnimal*	meta = new WrongAnimal();
-		const Animal*	j = new Dog();
+		const Animal*		j = new Dog();
 		const WrongAnimal*	i = new WrongCat();
 
 		std::cout << j->getType() << " " << std::endl;
 		std::cout << i->getType() << " " << std::endl;
+
+		const WrongCat*		wrong_i = new WrongCat();
+
 		j->makeSound();
 		i->makeSound();
+		wrong_i->makeSound();
 		meta->makeSound();
 
 		delete meta;
 		delete i;
+		delete wrong_i;
 		delete j;
 	}
 	{
 		std::cout << "\nMore tests:\n" << std::endl;
+		const Cat*	gato = new Cat();
+		const Cat*	miau = gato;
+
+		miau = gato;
+
+		std::cout << miau->getType() << " " << std::endl;
+	}
+	{
+		std::cout << "\nMore tests 2:\n" << std::endl;
 		const Animal*	doubu = new Animal();
 
 		std::cout << doubu->getType() << " " << std::endl;
