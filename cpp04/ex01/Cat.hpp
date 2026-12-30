@@ -16,6 +16,7 @@ class Cat : public Animal {
 		~Cat();
 
 		void	makeSound() const;
+		void	imagine(int i, std::string idea);
 		void	thinkThings(int i) const;
 };
 

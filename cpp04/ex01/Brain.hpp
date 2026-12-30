@@ -18,6 +18,7 @@ class Brain {
 		Brain&	operator=(const Brain& other);
 		~Brain();
 
+		void	setIdea(int i, std::string idea);
 		void	printIdea(int i);
 };
 

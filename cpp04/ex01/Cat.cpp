@@ -11,6 +11,8 @@ Cat::Cat() : Animal() {
 
 Cat::Cat(const Cat& other) : Animal(other) {
 	std::cout << I_GREY << "Cat copy constructor called" << RESET << std::endl;
+
+	_thoughts = new Brain;
 }
 
 Cat::~Cat() {
@@ -24,13 +26,20 @@ Cat&	Cat::operator=(const Cat& other) {
 
 	if (this == &other)
 		std::cout << "Cat attempted self-assignment" << std::endl;
-	else
+	else {
 		Animal::operator=(other);
+		delete	_thoughts;
+		_thoughts = new Brain;
+	}
 	return (*this);
 }
 
 void	Cat::makeSound() const {
 	std::cout << B_GREEN << type << RESET << ": \"prrrrr..\"" << std::endl;
+}
+
+void	Cat::imagine(int i, std::string idea) {
+	_thoughts->setIdea(i, idea);
 }
 
 void	Cat::thinkThings(int i) const {

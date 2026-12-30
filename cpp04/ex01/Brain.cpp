@@ -27,6 +27,10 @@ Brain&	Brain::operator=(const Brain& other) {
 	return (*this);
 }
 
+void	Brain::setIdea(int i, std::string idea) {
+	ideas[i] = idea;
+}
+
 void	Brain::printIdea(int i) {
 	std::cout << "Idea " << B_RED << i << RESET << ": " << B_GREEN << this->ideas[i] << RESET << std::endl;
 }
