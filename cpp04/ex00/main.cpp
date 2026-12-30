@@ -45,12 +45,21 @@ int	main(void) {
 	}
 	{
 		std::cout << "\nMore tests:\n" << std::endl;
-		const Cat*	gato = new Cat();
-		const Cat*	miau = gato;
+		Cat			gato;
 
-		miau = gato;
+		std::cout << gato.getType() << " " << std::endl;
+		gato.makeSound();
 
-		std::cout << miau->getType() << " " << std::endl;
+		const Cat	miau(gato);
+		std::cout << miau.getType() << " " << std::endl;
+		miau.makeSound();
+		
+		gato = miau;
+		std::cout << gato.getType() << " " << std::endl;
+		gato.makeSound();
+
+		Cat& ref = gato;
+		gato = ref;
 	}
 	{
 		std::cout << "\nMore tests 2:\n" << std::endl;
