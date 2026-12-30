@@ -8,7 +8,7 @@ Dog::Dog() : Animal() {
 	type = "Dog";
 }
 
-Dog::Dog(const Dog& other) : Animal() {
+Dog::Dog(const Dog& other) : Animal(other) {
 	std::cout << I_GREY << "Dog copy constructor called" << RESET << std::endl;
 
 	type = other.type;
