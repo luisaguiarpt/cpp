@@ -33,36 +33,54 @@ int	main(void) {
 	}
 	{
 		std::cout << "\nAdditional tests (shallowness check):\n" << std::endl;
-		std::cout << "Create cats:\n" << std::endl;
+		std::cout << "Create cats:" << std::endl;
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		Cat	miau;
 		std::cout << B_RED << "Gato (copy of miau):" << RESET << std::endl;
 		Cat	gato = miau;
 
-		std::cout << "\nInitial ideas:\n" << std::endl;
+		std::cout << "\nInitial ideas:" << std::endl;
 
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		miau.thinkThings(0);
 		std::cout << B_RED << "Gato:" << RESET << std::endl;
 		gato.thinkThings(0);
 
-		std::cout << "\nNew ideas:\n" << std::endl;
-		miau.imagine(0, "lick the genitalia");
-		gato.imagine(0, "smell stranger's butthole");
+		std::cout << "\nNew ideas:" << std::endl;
+		miau.imagine(0, "lick whateva");
+		gato.imagine(0, "smell stranger's hindside");
 
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		miau.thinkThings(0);
 		std::cout << B_RED << "Gato:" << RESET << std::endl;
 		gato.thinkThings(0);
 
-		std::cout << "\nCopy Miau into Gato:\n" << std::endl;
+		std::cout << "\nCopy Miau into Gato:" << std::endl;
 		gato = miau;
 
-		std::cout << "\nResulting ideas:\n" << std::endl;
+		std::cout << "\nSame ideas:" << std::endl;
 		std::cout << B_RED << "Miau:" << RESET << std::endl;
 		miau.thinkThings(0);
 		std::cout << B_RED << "Gato:" << RESET << std::endl;
 		gato.thinkThings(0);
+
+		std::cout << "\nChange Miau's idea (Gato's won't change):" << std::endl;
+		miau.imagine(0, "nap");
+		std::cout << B_RED << "Miau:" << RESET << std::endl;
+		miau.thinkThings(0);
+		std::cout << B_RED << "Gato:" << RESET << std::endl;
+		gato.thinkThings(0);
+	}
+	{
+		std::cout << "\nOther tests:" << std::endl;
+
+		Dog*	bobby = new Dog;
+
+		bobby->makeSound();
+		bobby->imagine(100, "Miau");
+		bobby->thinkThings(-1);
+
+		delete bobby;
 	}
 	return (0);
 }
