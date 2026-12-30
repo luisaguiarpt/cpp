@@ -10,8 +10,6 @@ Cat::Cat() : Animal() {
 
 Cat::Cat(const Cat& other) : Animal(other) {
 	std::cout << I_GREY << "Cat copy constructor called" << RESET << std::endl;
-
-	type = other.type;
 }
 
 Cat::~Cat() {

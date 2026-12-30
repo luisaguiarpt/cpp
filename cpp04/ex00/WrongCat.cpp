@@ -10,8 +10,6 @@ WrongCat::WrongCat() : WrongAnimal() {
 
 WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {
 	std::cout << I_GREY << "WrongCat copy constructor called" << RESET << std::endl;
-
-	type = other.type;
 }
 
 WrongCat::~WrongCat() {
