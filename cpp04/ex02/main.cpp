@@ -8,6 +8,11 @@
 
 int	main(void) {
 	{
+		//AAnimal	a;
+
+		//const AAnimal*	b = new AAnimal;
+	}
+	{
 		std::cout << "Subject example:\n" << std::endl;
 		const AAnimal*	j = new Dog();
 		const AAnimal*	i = new Cat();
